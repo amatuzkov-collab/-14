@@ -1,0 +1,22 @@
+def count_sons(person, derevo):
+    if person not in tree:
+        return 0
+
+    count = 0
+    for child in tree[person]:
+        count += count_sons(child, derevo) + 1
+
+    return count
+
+n = int(input())
+tree = {}
+
+for i in range(n):
+    father, son = input().split()
+    if father not in tree:
+        tree[father] = []
+    tree[father].append(son)
+
+name = input().strip()
+
+print(count_sons(name, tree))
