@@ -1,0 +1,15 @@
+n = int(input())
+
+forms = {}
+
+for i in range(n):
+    line = input().strip().split()
+    form = line[0]
+    items = line[1:]
+    for item in items:
+        forms[item] = form
+
+word = input().strip()
+
+result = forms.get(word, '')
+print(result)
