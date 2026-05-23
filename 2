@@ -1,0 +1,18 @@
+n = int(input())
+
+dictionary = {}
+
+for i in range(n):
+    line = input().strip()
+    rus, eng = line.split()
+    dictionary[rus] = eng
+
+phrase = input().strip()
+
+words = phrase.lower().split()
+
+translated = []
+for word in words:
+    translated.append(dictionary.get(word, word))
+
+print(' '.join(translated))
